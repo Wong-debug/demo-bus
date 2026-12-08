@@ -2,30 +2,29 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>BotsQuick - City Bus</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="logo-placeholder">CB</div>
-            <h1>BotsQuick</h1>
-            <p class="tagline" data-translate="byNkk">By City Bus</p>
-            <p data-translate="chooseLanguage">Choose your language</p>
-            
-            <div class="button-group">
-                <button class="btn-primary" onclick="chooseLanguage('en')">English</button>
-                <button class="btn-secondary" onclick="chooseLanguage('tn')">Setswana</button>
+    <div class="splash">
+        <div class="splash-card">
+            <div class="logo"><span class="logo-city">City</span><span class="logo-bus">Bus</span><small data-translate="tagline">Connecting Cities</small></div>
+            <h1 class="display">BotsQuick</h1>
+            <p class="by" data-translate="byCityBus">By City Bus</p>
+            <p class="ask" data-translate="chooseLanguage">Choose your language</p>
+            <div class="btns">
+                <button class="btn btn-red" onclick="chooseLanguage('en')">English</button>
+                <button class="btn btn-ghost-light" onclick="chooseLanguage('tn')">Setswana</button>
             </div>
         </div>
     </div>
 
     <script src="lang-config.js"></script>
     <script>
+        applyTranslations(getCurrentLanguage());
         function chooseLanguage(lang) {
-            localStorage.setItem('userLanguage', lang);
-            window.location.href = "home.html";
+            setLanguage(lang, 'home.html');
         }
     </script>
 </body>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Depot & Contact - BotsQuick</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="site-nav"></div>
+    <main>
+        <section class="page-head"><div class="wrap">
+            <p class="tag" data-translate="contactTag">04 / DEPOT, RANK DESKS & DISPATCH</p>
+            <h1 class="display" data-translate="contactTitle">DEPOT & CONTACT</h1>
+            <p class="lead" data-translate="contactLead">Find our rank desks, depot and dispatch contacts for bookings, parcels and corridor support.</p>
+        </div></section>
+        <section class="sec"><div class="wrap">
+            <div class="sec-head reveal"><div><p class="tag">01 / <span data-translate="whereTag">WHERE TO FIND US</span></p><h2 class="display" data-translate="whereTitle">RANK DESKS & DISPATCH</h2></div><p class="sec-aside" data-translate="whereAside">Terminal desks and dispatch channels across Botswana and Zimbabwe.</p></div>
+            <div class="desk-list">
+                <div class="desk-row reveal"><p class="mono desk-idx">01</p><div class="desk-title"><svg viewBox="0 0 24 24" data-i="pin"></svg><p class="mono" data-translate="dGab"></p></div><div class="desk-body"><p data-translate="dGab1"></p><p data-translate="dGab2"></p></div></div>
+                <div class="desk-row reveal"><p class="mono desk-idx">02</p><div class="desk-title"><svg viewBox="0 0 24 24" data-i="pin"></svg><p class="mono" data-translate="dFtw"></p></div><div class="desk-body"><p data-translate="dFtw1"></p><p data-translate="dFtw2"></p></div></div>
+                <div class="desk-row reveal"><p class="mono desk-idx">03</p><div class="desk-title"><svg viewBox="0 0 24 24" data-i="phone"></svg><p class="mono" data-translate="dSup"></p></div><div class="desk-body"><p data-translate="dSup1"></p><p data-translate="dSup2"></p></div></div>
+                <div class="desk-row reveal"><p class="mono desk-idx">04</p><div class="desk-title"><svg viewBox="0 0 24 24" data-i="mail"></svg><p class="mono" data-translate="dMail"></p></div><div class="desk-body"><p data-translate="dMail1"></p><p data-translate="dMail2"></p></div></div>
+                <div class="desk-row reveal"><p class="mono desk-idx">05</p><div class="desk-title"><svg viewBox="0 0 24 24" data-i="pin"></svg><p class="mono" data-translate="dDep"></p></div><div class="desk-body"><p data-translate="dDep1"></p><p data-translate="dDep2"></p></div></div>
+                <div class="desk-row reveal"><p class="mono desk-idx">06</p><div class="desk-title"><svg viewBox="0 0 24 24" data-i="clock"></svg><p class="mono" data-translate="dHrs"></p></div><div class="desk-body"><p data-translate="dHrs1"></p><p data-translate="dHrs2"></p></div></div>
+            </div>
+        </div></section>
+        <!-- CTA -->
+        <section class="cta-band">
+            <div class="wrap">
+                <div><h2 class="display" data-translate="ctaTitle">READY TO TRAVEL?</h2><p data-translate="ctaText">Choose your route, pick your seat and get your ticket in minutes.</p></div>
+                <a href="booking.html" class="btn btn-light" data-translate="navBook">Book a Bus</a>
+            </div>
+        </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="lang-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            renderShell('contact');
+            document.querySelectorAll('svg[data-i]').forEach(function (s) { s.innerHTML = ICON[s.dataset.i]; });
+        });
+    </script>
+</body>
+</html>

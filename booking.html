@@ -2,92 +2,104 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="planTrip">Plan Your Trip - BotsQuick</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Book a Bus - BotsQuick</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1 data-translate="planTrip">Plan Your Trip</h1>
-            <p data-translate="selectRoute">Select your route and travel date</p>
-        </header>
-
-        <main class="main-content">
-            <div class="card">
-                <form id="booking-form">
-                    <div class="form-group">
-                        <label data-translate="from">From</label>
-                        <select id="from" required>
-                            <option value="" data-translate="selectDeparture">Select departure</option>
-                            <option value="gaborone">Gaborone</option>
-                            <option value="francistown">Francistown</option>
-                            <option value="maun">Maun</option>
-                            <option value="serowe">Serowe</option>
-                            <option value="molepolole">Molepolole</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label data-translate="to">To</label>
-                        <select id="to" required>
-                            <option value="" data-translate="selectDestination">Select destination</option>
-                            <option value="gaborone">Gaborone</option>
-                            <option value="francistown">Francistown</option>
-                            <option value="maun">Maun</option>
-                            <option value="serowe">Serowe</option>
-                            <option value="molepolole">Molepolole</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label data-translate="travelDate">Travel Date</label>
-                        <input type="date" id="date" required min="">
-                    </div>
-
-                    <div class="form-group">
-                        <label data-translate="preferredTime">Preferred Time</label>
-                        <select id="time" required>
-                            <option value="" data-translate="selectTime">Select time</option>
-                            <option value="06:00">06:00</option>
-                            <option value="08:00">08:00</option>
-                            <option value="10:00">10:00</option>
-                            <option value="12:00">12:00</option>
-                            <option value="14:00">14:00</option>
-                            <option value="16:00">16:00</option>
-                            <option value="18:00">18:00</option>
-                        </select>
-                    </div>
-
-                    <div class="button-group">
-                        <button type="submit" class="btn-primary" data-translate="chooseSeats">Choose Seats</button>
-                        <a href="home.html" class="btn-secondary" data-translate="back">Back</a>
-                    </div>
-                </form>
+    <div id="site-nav"></div>
+    <div class="booking-shell">
+        <div class="booking-visual" data-bg="hero">
+            <div class="booking-visual-copy">
+                <p class="mono booking-visual-kicker" data-translate="kicker1">01 / ROUTE PLANNING</p>
+                <h2 class="display" data-translate="vtitle1">Choose your corridor.</h2>
+                <p class="booking-visual-note" data-translate="vnote1">Scheduled departures across Botswana with clear BWP fares.</p>
             </div>
-        </main>
+        </div>
+        <div class="booking-main">
+            <div id="stepper"></div>
+            <section class="booking">
+                <p class="tag"><span data-translate="stepWord">STEP</span> 01 / 04</p>
+                <h1 class="display" data-translate="title1">SELECT ROUTE, DATE & DEPARTURE</h1>
+                <div class="booking-rule"></div>
+
+                <div class="filters">
+                    <label class="wide"><span data-translate="origin">ORIGIN</span><select id="from"></select></label>
+                    <label class="wide"><span data-translate="destination">DESTINATION</span><select id="to"></select></label>
+                    <label><span data-translate="travelDate">TRAVEL DATE</span><input type="date" id="date" class="mono"></label>
+                    <label><span data-translate="passengers">PASSENGERS</span><select id="pax"></select></label>
+                </div>
+                <p class="err hidden" id="route-err" role="alert"></p>
+
+                <div class="list-head">
+                    <h2 class="display" id="list-title"></h2>
+                    <span class="mono blue" id="list-count"></span>
+                </div>
+                <div id="deps"></div>
+            </section>
+        </div>
     </div>
+    <div id="site-footer"></div>
 
     <script src="lang-config.js"></script>
+    <script src="app.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const lang = getCurrentLanguage();
-            applyTranslations(lang);
-            
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('date').min = today;
-            
-            document.getElementById('booking-form').addEventListener('submit', function(e) {
-                e.preventDefault();
-                const bookingDetails = {
-                    from: document.getElementById('from').value,
-                    to: document.getElementById('to').value,
-                    date: document.getElementById('date').value,
-                    time: document.getElementById('time').value
-                };
-                localStorage.setItem('bookingDetails', JSON.stringify(bookingDetails));
-                window.location.href = 'seats.html';
+        document.addEventListener('DOMContentLoaded', function () {
+            renderShell('book');
+            renderStepper(0);
+
+            var b = getBooking();
+            var q = new URLSearchParams(location.search);
+            var qf = q.get('from'), qt = q.get('to');
+            if (qf && qt && qf !== qt && CITIES.some(function (c) { return c.code === qf; }) && CITIES.some(function (c) { return c.code === qt; })) {
+                b.from = qf; b.to = qt; b.depId = null; b.seats = [];
+            }
+            if (!b.date || b.date < todayISO()) b.date = todayISO();
+
+            var from = document.getElementById('from'), to = document.getElementById('to'),
+                date = document.getElementById('date'), pax = document.getElementById('pax');
+            var opts = CITIES.map(function (c) { return '<option value="' + c.code + '">' + c.name + '</option>'; }).join('');
+            from.innerHTML = opts; to.innerHTML = opts;
+            pax.innerHTML = [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '">' + t(n > 1 ? 'paxMany' : 'paxOne', { n: n }) + '</option>'; }).join('');
+            from.value = b.from; to.value = b.to; date.value = b.date; date.min = todayISO(); pax.value = b.pax;
+            saveBooking(b);
+
+            function update(reset) {
+                b.from = from.value; b.to = to.value; b.date = date.value || todayISO(); b.pax = +pax.value;
+                if (reset) { b.depId = null; b.seats = []; }
+                saveBooking(b); render();
+            }
+            from.addEventListener('change', function () {
+                if (from.value === to.value) to.value = CITIES.find(function (c) { return c.code !== from.value; }).code;
+                update(true);
             });
+            to.addEventListener('change', function () {
+                if (from.value === to.value) from.value = CITIES.find(function (c) { return c.code !== to.value; }).code;
+                update(true);
+            });
+            date.addEventListener('change', function () { update(true); });
+            pax.addEventListener('change', function () { b.seats = []; update(false); });
+
+            function render() {
+                var deps = getDepartures(b.from, b.to);
+                document.getElementById('list-title').innerHTML = t('availableDepartures') + ': ' + cityName(b.from).toUpperCase() + ' → ' + cityName(b.to).toUpperCase() + ' <span class="mono tabular list-date">(' + fmtDate(b.date) + ')</span>';
+                document.getElementById('list-count').textContent = t('scheduledCoaches', { n: deps.length });
+                var host = document.getElementById('deps');
+                if (!deps.length) { host.innerHTML = '<p class="empty">' + t('noDepartures') + '</p>'; return; }
+                host.innerHTML = deps.map(function (d, i) {
+                    var left = CONFIG.totalSeats - bookedSeats(d.id, b.date).length;
+                    return '<div class="dep"><div><p class="mono blue">' + t('expressCoach') + '</p><p>' + t('coachWord') + ' ' + d.coach + ' • ' + t('amenities') + '</p></div>' +
+                        '<div class="dep-time"><div><strong class="mono tabular">' + d.dep + '</strong><span class="mono">' + cityName(b.from).toUpperCase() + '</span></div>' +
+                        '<div class="dep-mid"><span class="mono blue tabular">' + d.duration + '</span><span class="mono">' + (d.stops || t('direct')) + '</span></div>' +
+                        '<div><strong class="mono tabular">' + d.arr + '</strong><span class="mono">' + cityName(b.to).toUpperCase() + '</span></div></div>' +
+                        '<div class="dep-fare"><span class="mono blue tabular">' + t('seatsLeft', { n: left }) + '</span><strong class="mono tabular">' + bwp(d.fare) + '</strong></div>' +
+                        '<button class="btn ' + (i === 0 ? 'btn-red' : 'btn-outline') + '" data-id="' + d.id + '">' + t('selectDeparture') + '</button></div>';
+                }).join('');
+                host.querySelectorAll('button[data-id]').forEach(function (btn) {
+                    btn.addEventListener('click', function () { b.depId = btn.dataset.id; b.seats = []; saveBooking(b); location.href = 'seats.html'; });
+                });
+            }
+            render();
         });
     </script>
 </body>

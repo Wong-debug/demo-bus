@@ -2,141 +2,131 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="completeBooking">Complete Your Booking - BotsQuick</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Payment - BotsQuick</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1 data-translate="completeBooking">Complete Your Booking</h1>
-            <p data-translate="choosePayment">Choose payment method</p>
-        </header>
-
-        <main class="main-content">
-            <div class="card">
-                <div class="booking-summary">
-                    <h3 data-translate="bookingDetails">Booking Details</h3>
-                    <div id="payment-summary"></div>
-                </div>
-
-                <div class="customer-info">
-                    <h3 data-translate="yourInfo">Your Information</h3>
-                    <form id="customer-form">
-                        <div class="form-group">
-                            <label data-translate="fullName">Full Name</label>
-                            <input type="text" id="fullname" required data-translate="enterName" placeholder="Enter your full name">
-                        </div>
-                        <div class="form-group">
-                            <label data-translate="phoneNumber">Phone Number</label>
-                            <input type="tel" id="phone" required data-translate="enterPhone" placeholder="Enter your phone number">
-                        </div>
-                        <div class="form-group">
-                            <label data-translate="email">Email (Optional)</label>
-                            <input type="email" id="email" data-translate="enterEmail" placeholder="Enter your email">
-                        </div>
-                    </form>
-                </div>
-
-                <div class="payment-methods">
-                    <h3 data-translate="paymentMethod">Payment Method</h3>
-                    
-                    <div class="payment-option" onclick="selectPayment('orange')">
-                        <input type="radio" name="payment" id="orange-money" value="orange">
-                        <label for="orange-money" data-translate="orangeMoney">Orange Money</label>
-                        <div class="payment-details">
-                            <p data-translate="ussdPrompt">You will receive a USSD prompt to confirm payment</p>
-                        </div>
-                    </div>
-
-                    <div class="payment-option" onclick="selectPayment('card')">
-                        <input type="radio" name="payment" id="card" value="card">
-                        <label for="card" data-translate="card">Credit/Debit Card</label>
-                        <div class="payment-details">
-                            <div class="form-group">
-                                <label data-translate="cardNumber">Card Number</label>
-                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" disabled>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label data-translate="expiryDate">Expiry Date</label>
-                                    <input type="text" id="expiry" placeholder="MM/YY" disabled>
-                                </div>
-                                <div class="form-group">
-                                    <label data-translate="cvv">CVV</label>
-                                    <input type="text" id="cvv" placeholder="123" disabled>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="payment-option" onclick="selectPayment('cash')">
-                        <input type="radio" name="payment" id="cash" value="cash">
-                        <label for="cash" data-translate="cash">Pay Cash at Terminal</label>
-                        <div class="payment-details">
-                            <p data-translate="cashInstructions">Bring your booking reference to any City Bus terminal to pay in cash</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="button-group">
-                    <button onclick="processPayment()" class="btn-primary" id="pay-btn" disabled data-translate="confirmPayment">Confirm Payment</button>
-                    <a href="seats.html" class="btn-secondary" data-translate="back">Back</a>
-                </div>
+    <div id="site-nav"></div>
+    <div class="booking-shell">
+        <div class="booking-visual" data-bg="fleet">
+            <div class="booking-visual-copy">
+                <p class="mono booking-visual-kicker" data-translate="kicker4">04 / CONFIRMATION</p>
+                <h2 class="display" data-translate="vtitle4">Confirm & board.</h2>
+                <p class="booking-visual-note" data-translate="vnote4">Pay by mobile money, card, or reserve at the rank. Your ticket is issued instantly.</p>
             </div>
-        </main>
+        </div>
+        <div class="booking-main">
+            <div id="stepper"></div>
+            <section class="booking">
+                <p class="tag"><span data-translate="stepWord">STEP</span> 04 / 04</p>
+                <h1 class="display" data-translate="title4">PAYMENT & INSTANT TICKET</h1>
+                <div class="booking-rule"></div>
+
+                <div class="two-col">
+                    <div class="panel">
+                        <h2 class="display panel-h" data-translate="selectPayment">SELECT PAYMENT METHOD</h2>
+                        <div class="methods" id="methods">
+                            <button type="button" class="method" data-m="mobile"><span class="mono">01 / <span data-translate="mMobile">MOBILE MONEY</span></span><span data-translate="mMobileSub">Orange Money / MyZaka</span></button>
+                            <button type="button" class="method" data-m="card"><span class="mono">02 / <span data-translate="mCard">BANK CARD</span></span><span data-translate="mCardSub">Debit / Credit Card</span></button>
+                            <button type="button" class="method" data-m="rank"><span class="mono">03 / <span data-translate="mRank">PAY AT RANK</span></span><span data-translate="mRankSub">Reserve & Pay at Office</span></button>
+                        </div>
+
+                        <div class="form-grid cols" id="f-mobile">
+                            <label><span data-translate="provider">Provider</span><select id="provider"><option>Orange Money</option><option>MyZaka</option><option>Smega</option></select></label>
+                            <label><span data-translate="wallet">Mobile Wallet Number</span><input id="wallet" class="mono" inputmode="tel"></label>
+                        </div>
+                        <div class="form-grid cols hidden" id="f-card">
+                            <label class="full"><span data-translate="cardNumber">Card Number</span><input id="cno" class="mono" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19"></label>
+                            <label><span data-translate="expiry">Expiry (MM/YY)</span><input id="cexp" class="mono" placeholder="MM/YY" maxlength="5" inputmode="numeric"></label>
+                            <label><span data-translate="cvc">CVC</span><input id="ccvc" class="mono" inputmode="numeric" maxlength="4"></label>
+                        </div>
+                        <p class="hint hidden" id="f-rank" data-translate="rankHint">Your seat is held until check-in closes. Pay at the Gaborone Main Bus Rank desk (Bay 4) at least 45 minutes before departure with your Omang or Passport.</p>
+
+                        <p class="err hidden" id="err" role="alert"></p>
+                        <p class="note-demo" data-translate="demoNote">Demo mode: no real payment is taken.</p>
+                    </div>
+
+                    <aside class="summary">
+                        <p class="mono blue" data-translate="finalReview">FINAL REVIEW</p>
+                        <h2 class="display" id="s-title"></h2>
+                        <dl id="s-rows"></dl>
+                        <div class="total"><strong data-translate="totalDue">TOTAL DUE</strong><span id="s-total" class="tabular"></span></div>
+                        <button class="btn btn-red btn-block" id="go" data-translate="confirmBooking">CONFIRM BOOKING / GENERATE TICKET</button>
+                    </aside>
+                </div>
+            </section>
+        </div>
     </div>
+    <div id="site-footer"></div>
 
     <script src="lang-config.js"></script>
+    <script src="app.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const lang = getCurrentLanguage();
-            applyTranslations(lang);
-            
-            const booking = JSON.parse(localStorage.getItem('bookingDetails') || '{}');
-            const summaryDiv = document.getElementById('payment-summary');
-            
-            if (booking.from && booking.to) {
-                summaryDiv.innerHTML = `
-                    <p><strong data-translate="route">Route</strong>: ${booking.from} → ${booking.to}</p>
-                    <p><strong data-translate="date">Date</strong>: ${booking.date}</p>
-                    <p><strong data-translate="time">Time</strong>: ${booking.time}</p>
-                    <p><strong data-translate="selectedSeat">Selected Seat</strong>: ${booking.seat || '-'}</p>
-                    <p><strong data-translate="totalPaid">Total Paid</strong>: ${booking.price ? booking.price.toFixed(2) : '0.00'} BWP</p>
-                `;
+        document.addEventListener('DOMContentLoaded', function () {
+            var g = guard(4); if (!g) return;
+            var b = g.b, dep = g.dep;
+            renderShell('book');
+            renderStepper(3);
+            var $ = function (id) { return document.getElementById(id); };
+
+            var base = dep.fare * b.seats.length, lug = luggageFee(b), total = base + lug;
+            $('s-title').textContent = (cityName(b.from) + ' → ' + cityName(b.to)).toUpperCase();
+            $('s-rows').innerHTML =
+                '<div><dt>' + t('fareLine', { n: b.seats.length }) + '</dt><dd>' + bwp(base) + '</dd></div>' +
+                '<div><dt>' + t('luggageLine') + '</dt><dd class="blue">' + bwp(lug) + '</dd></div>' +
+                '<div><dt>' + t('feeLine') + '</dt><dd>' + bwp(0) + '</dd></div>';
+            $('s-total').textContent = bwp(total);
+
+            $('wallet').value = b.wallet || b.passenger.phone;
+            $('provider').value = b.provider || 'Orange Money';
+
+            function showMethod() {
+                document.querySelectorAll('.method').forEach(function (m) { m.classList.toggle('on', m.dataset.m === b.method); });
+                $('f-mobile').classList.toggle('hidden', b.method !== 'mobile');
+                $('f-card').classList.toggle('hidden', b.method !== 'card');
+                $('f-rank').classList.toggle('hidden', b.method !== 'rank');
+                $('err').classList.add('hidden');
             }
+            document.querySelectorAll('.method').forEach(function (m) {
+                m.addEventListener('click', function () { b.method = m.dataset.m; saveBooking(b); showMethod(); });
+            });
+            showMethod();
+
+            // light input formatting
+            $('cno').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim(); });
+            $('cexp').addEventListener('input', function () { var v = this.value.replace(/\D/g, '').slice(0, 4); this.value = v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v; });
+
+            function fail(key) { var e = $('err'); e.textContent = t(key); e.classList.remove('hidden'); }
+
+            $('go').addEventListener('click', function () {
+                if (b.method === 'mobile' && $('wallet').value.replace(/\D/g, '').length < 8) return fail('errWallet');
+                if (b.method === 'card' && ($('cno').value.replace(/\D/g, '').length < 13 || !/^\d{2}\/\d{2}$/.test($('cexp').value) || $('ccvc').value.length < 3)) return fail('errCard');
+                $('err').classList.add('hidden');
+                b.provider = $('provider').value; b.wallet = $('wallet').value; saveBooking(b);
+                $('go').disabled = true;
+
+                var msg = { mobile: 'procMobile', card: 'procCard', rank: 'procRank' }[b.method];
+                var ov = document.createElement('div');
+                ov.className = 'overlay';
+                ov.innerHTML = '<div><div class="spin"></div><p>' + t(msg) + '</p></div>';
+                document.body.appendChild(ov);
+
+                setTimeout(function () {
+                    var tk = {
+                        ref: newRef(), status: b.method === 'rank' ? 'reserved' : 'paid',
+                        from: b.from, to: b.to, date: b.date, dep: dep.dep, arr: dep.arr, coach: dep.coach, depId: dep.id,
+                        seats: b.seats.slice().sort(function (x, y) { return x - y; }),
+                        passenger: b.passenger, method: b.method, provider: b.provider, total: total, pax: b.pax,
+                        created: new Date().toISOString()
+                    };
+                    saveTicket(tk);
+                    // start a fresh booking next time, but keep the route/date for convenience
+                    var fresh = emptyBooking(); fresh.from = b.from; fresh.to = b.to; fresh.date = b.date; saveBooking(fresh);
+                    location.href = 'confirmation.html?ref=' + encodeURIComponent(tk.ref);
+                }, b.method === 'mobile' ? 2200 : 1500);
+            });
         });
-
-        function selectPayment(method) {
-            document.getElementById('pay-btn').disabled = false;
-            if (method === 'card') {
-                document.getElementById('card-number').disabled = false;
-                document.getElementById('expiry').disabled = false;
-                document.getElementById('cvv').disabled = false;
-            }
-        }
-
-        function processPayment() {
-            const form = document.getElementById('customer-form');
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
-
-            const ref = 'NKK' + Math.random().toString(36).substr(2, 9).toUpperCase();
-            const customerInfo = {
-                name: document.getElementById('fullname').value,
-                phone: document.getElementById('phone').value,
-                email: document.getElementById('email').value,
-                paymentMethod: document.querySelector('input[name="payment"]:checked').value,
-                reference: ref
-            };
-            
-            const completeBooking = {...JSON.parse(localStorage.getItem('bookingDetails') || '{}'), ...customerInfo};
-            localStorage.setItem('completeBooking', JSON.stringify(completeBooking));
-            
-            window.location.href = 'confirmation.html';
-        }
     </script>
 </body>
 </html>

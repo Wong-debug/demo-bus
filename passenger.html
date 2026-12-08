@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Passenger Details - BotsQuick</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="site-nav"></div>
+    <div class="booking-shell">
+        <div class="booking-visual" data-bg="terminal">
+            <div class="booking-visual-copy">
+                <p class="mono booking-visual-kicker" data-translate="kicker3">03 / PASSENGER MANIFEST</p>
+                <h2 class="display" data-translate="vtitle3">Travel details.</h2>
+                <p class="booking-visual-note" data-translate="vnote3">Your details keep boarding fast and secure at every rank desk.</p>
+            </div>
+        </div>
+        <div class="booking-main">
+            <div id="stepper"></div>
+            <section class="booking">
+                <p class="tag"><span data-translate="stepWord">STEP</span> 03 / 04</p>
+                <h1 class="display" data-translate="title3">PASSENGER DETAILS & LUGGAGE</h1>
+                <div class="booking-rule"></div>
+
+                <div class="two-col">
+                    <div class="panel form-grid" id="pform">
+                        <label><span data-translate="fullName">Full Name</span><input id="name" autocomplete="name" data-translate-placeholder="namePh" placeholder="e.g. Kagiso Molefe"><small id="e-name" data-translate="nameHelp">Must match Omang or Passport at boarding</small></label>
+                        <label><span data-translate="mobile">Mobile Number (SMS / WhatsApp)</span><input id="phone" class="mono" inputmode="tel" autocomplete="tel"><small id="e-phone" data-translate="mobileHelp">Ticket & boarding gate updates sent here</small></label>
+                        <label><span data-translate="omang">Omang / Passport Number</span><input id="pid" class="mono"><small data-translate="omangHelp">Recommended for manifest verification (optional in demo)</small></label>
+                        <label><span data-translate="email">Email Address (Optional)</span><input id="email" type="email" autocomplete="email"><small id="e-email" data-translate="emailHelp">Optional PDF receipt copy</small></label>
+                        <label><span data-translate="luggageNote">Extra Luggage / Cargo Note (Optional)</span><textarea id="lug" rows="3" data-translate-placeholder="luggagePh" placeholder="e.g. 1 extra suitcase (15 kg)"></textarea><small data-translate="luggageHelp">Standard allowance: 20 kg under-floor + 7 kg cabin bag included. Extra items are assessed at the bay (P 50.00 estimate added).</small></label>
+                    </div>
+
+                    <aside class="summary">
+                        <p class="mono blue" data-translate="orderSummary">ORDER SUMMARY</p>
+                        <h2 class="display" id="s-title"></h2>
+                        <dl id="s-rows"></dl>
+                        <div class="total"><strong data-translate="totalFare">TOTAL FARE (BWP)</strong><span id="s-total" class="tabular"></span></div>
+                        <button class="btn btn-red btn-block" id="go" data-translate="proceedPayment">PROCEED TO PAYMENT</button>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div id="site-footer"></div>
+
+    <script src="lang-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var g = guard(3); if (!g) return;
+            var b = g.b, dep = g.dep, p = b.passenger;
+            renderShell('book');
+            renderStepper(2);
+
+            var $ = function (id) { return document.getElementById(id); };
+            $('name').value = p.name; $('phone').value = p.phone || '+267 '; $('pid').value = p.id; $('email').value = p.email; $('lug').value = p.luggage;
+
+            function summary() {
+                p.luggage = $('lug').value;
+                var total = dep.fare * b.seats.length + luggageFee({ passenger: p });
+                $('s-title').textContent = (cityName(b.from) + ' → ' + cityName(b.to)).toUpperCase();
+                var seats = b.seats.slice().sort(function (a, c) { return a - c; }).map(function (s) { return s + ' (' + t('seat_' + seatKind(s)) + ')'; }).join(', ');
+                $('s-rows').innerHTML =
+                    '<div><dt>' + t('rowDateTime') + '</dt><dd>' + fmtDate(b.date) + ' • ' + dep.dep + '</dd></div>' +
+                    '<div><dt>' + t('seatNumber') + '</dt><dd class="red">' + esc(seats) + '</dd></div>' +
+                    '<div><dt>' + t('rowPassenger') + '</dt><dd>' + esc($('name').value.trim() || '—') + '</dd></div>';
+                $('s-total').textContent = bwp(total);
+            }
+            ['name', 'lug'].forEach(function (id) { $(id).addEventListener('input', summary); });
+            summary();
+
+            function setErr(id, key) {
+                var el = $(id), def = { 'e-name': 'nameHelp', 'e-phone': 'mobileHelp', 'e-email': 'emailHelp' }[id];
+                el.textContent = t(key || def); el.className = key ? 'err' : '';
+            }
+            $('go').addEventListener('click', function () {
+                var ok = true;
+                var name = $('name').value.trim(), phone = $('phone').value.trim(), email = $('email').value.trim();
+                if (name.length < 3) { setErr('e-name', 'errName'); ok = false; } else setErr('e-name');
+                if (phone.replace(/\D/g, '').length < 8) { setErr('e-phone', 'errPhone'); ok = false; } else setErr('e-phone');
+                if (email && !/^\S+@\S+\.\S+$/.test(email)) { setErr('e-email', 'errEmail'); ok = false; } else setErr('e-email');
+                if (!ok) return;
+                b.passenger = { name: name, phone: phone, id: $('pid').value.trim(), email: email, luggage: $('lug').value.trim() };
+                if (!b.wallet || b.wallet.trim().length < 6) b.wallet = phone;
+                saveBooking(b);
+                location.href = 'payment.html';
+            });
+        });
+    </script>
+</body>
+</html>

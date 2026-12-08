@@ -2,42 +2,138 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - BotsQuick</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>City Bus - BotsQuick</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>BotsQuick</h1>
-            <p>City Bus</p>
-        </header>
+    <div id="site-nav"></div>
 
-        <main class="main-content">
-            <div class="card">
-                <h2 data-translate="welcome">Welcome</h2>
-                
-                <div class="button-group">
-                    <a href="booking.html" class="btn-primary" data-translate="bookBus">Book a Bus</a>
-                </div>
-
-                <div class="feature-placeholder">
-                    <p data-translate="myTickets">My Tickets</p>
-                    <p data-translate="comingSoon">(Coming Soon)</p>
-                </div>
-                <div class="feature-placeholder">
-                    <p data-translate="contactUs">Contact Us</p>
-                    <p data-translate="comingSoon">(Coming Soon)</p>
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-media" data-bg="hero"></div>
+            <div class="hero-shade"></div>
+            <div class="wrap hero-body">
+                <p class="tag tag-light" data-translate="heroTag">00 / INTERCITY & CROSS-BORDER CORRIDORS</p>
+                <h1 class="display"><span data-translate="heroT1">Connecting</span><br><span data-translate="heroT2">cities</span></h1>
+                <p class="hero-lead" data-translate="heroLead">Scheduled long-distance coach travel across Gaborone, Francistown, Maun and more. Reserved seating, air-conditioned cabins and punctual departures.</p>
+                <div class="btn-row">
+                    <a href="booking.html" class="btn btn-red" data-translate="bookNow">Book Now</a>
+                    <a href="routes.html" class="btn btn-ghost-light" data-translate="exploreBoth">Explore Routes & Fleet</a>
+                    <a href="tickets.html" class="btn btn-ghost-light" data-translate="navTickets">My Tickets</a>
                 </div>
             </div>
-        </main>
-    </div>
+            <div class="strip">
+                <div class="wrap strip-in">
+                    <div class="strip-item"><span class="strip-idx">01</span><svg viewBox="0 0 24 24" id="i-bus"></svg><p class="mono">GABORONE ↔ FRANCISTOWN</p><span class="sub" data-translate="strip1s">Daily Express Departures</span></div>
+                    <div class="strip-item"><span class="strip-idx">02</span><svg viewBox="0 0 24 24" id="i-wifi"></svg><p class="mono">GABORONE ↔ MAUN</p><span class="sub" data-translate="strip2s">Long-Haul Comfort</span></div>
+                    <div class="strip-item"><span class="strip-idx">03</span><svg viewBox="0 0 24 24" id="i-cash"></svg><p class="mono" data-translate="strip3t">PAY ONLINE OR AT RANK</p><span class="sub" data-translate="strip3s">Mobile Money, Card & Cash Reservation</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIGHLIGHTS -->
+        <section class="sec dark-sec">
+            <div class="bg-media" data-bg="fleet"></div>
+            <div class="wrap">
+                <div class="hl-cards">
+                    <div class="hl-card reveal"><div class="row"><span class="hl-num">01</span><svg viewBox="0 0 24 24" id="i-arrow"></svg></div><h3 data-translate="hl0t">BUILT FOR THE LONG CORRIDOR</h3><p data-translate="hl0x">Our intercity fleet is built for long-distance precision across Gaborone, Francistown and Maun. Every coach combines climate control, a quiet cabin and disciplined depot maintenance for punctual arrivals.</p><a href="fleet.html" class="btn btn-light"><span data-translate="discover">Discover</span></a></div>
+                    <div class="hl-card reveal"><div class="row"><span class="hl-num">02</span><svg viewBox="0 0 24 24" id="i-seat"></svg></div><h3 data-translate="hl1t">65 NUMBERED SEATS</h3><p data-translate="hl1x">Reclining seats in a comfortable 2+3 layout with generous highway legroom. Pick your exact seat when you book.</p><a href="fleet.html" class="btn btn-light"><span data-translate="discover">Discover</span></a></div>
+                    <div class="hl-card reveal"><div class="row"><span class="hl-num">03</span><svg viewBox="0 0 24 24" id="i-plug"></svg></div><h3 data-translate="hl2t">CONNECTED & CHARGED</h3><p data-translate="hl2x">Onboard corridor Wi-Fi and USB charging points so you stay online and powered from departure to arrival.</p><a href="fleet.html" class="btn btn-light"><span data-translate="discover">Discover</span></a></div>
+                    <div class="hl-card reveal"><div class="row"><span class="hl-num">04</span><svg viewBox="0 0 24 24" id="i-lug"></svg></div><h3 data-translate="hl3t">TAGGED CARGO BAYS</h3><p data-translate="hl3x">Dedicated under-floor hold with numbered baggage checks at every terminal.</p><a href="fleet.html" class="btn btn-light"><span data-translate="discover">Discover</span></a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="sec">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><p class="tag"><span>01 / </span><span data-translate="aboutTag">ABOUT US</span></p><h2 class="display"><span data-translate="aboutT1">PRECISION INTERCITY</span><br><span data-translate="aboutT2">TRAVEL</span></h2></div>
+                </div>
+                <div class="about">
+                    <div class="about-lead reveal"><p data-translate="aboutText">City Bus Coaches operates scheduled long-distance and cross-border coach services connecting Gaborone, Francistown, Maun and regional hubs. Built on punctual departures, clear BWP fares and direct booking without app friction, our team runs every corridor like a precision rail timetable.</p></div>
+                    <div class="metrics reveal">
+                        <div class="metric"><span class="metric-val mono">03+</span><span class="mono metric-label" data-translate="m1">DAILY CORRIDORS</span></div>
+                        <div class="metric"><span class="metric-val mono">100%</span><span class="mono metric-label" data-translate="m2">RESERVED SEATING</span></div>
+                        <div class="metric"><span class="metric-val mono">45 MIN</span><span class="mono metric-label" data-translate="m3">CHECK-IN WINDOW</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE ROUTES -->
+        <section class="sec surface">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><p class="tag"><span>02 / </span><span data-translate="coreTag">DAILY SCHEDULED CORRIDORS</span></p><h2 class="display" data-translate="coreTitle">CORE ROUTES & DEPARTURE WINDOWS</h2></div>
+                    <div class="sec-aside"><a href="booking.html" class="link-arrow blue"><span data-translate="viewTimetable">VIEW FULL TIMETABLE</span><svg viewBox="0 0 24 24" id="i-arrow2"></svg></a></div>
+                </div>
+                <div class="rtable reveal" id="routes-table"></div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="sec">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><p class="tag"><span>03 / </span><span data-translate="svcTag">CROSS-BORDER & FREIGHT OPERATIONS</span></p><h2 class="display" data-translate="svcTitle">OUR SERVICES</h2></div>
+                    <p class="sec-aside" data-translate="svcAside">Daily cross-border passenger coaches and dedicated parcel & document transport linking Botswana and Zimbabwe.</p>
+                </div>
+                <div class="two reveal">
+                    <div class="svc">
+                        <p class="mono blue"><span>01 / </span><span data-translate="svc1k">PASSENGER TRAVEL</span></p>
+                        <h3 class="display">GABORONE ↔ HARARE & BULAWAYO</h3>
+                        <p class="svc-lead" data-translate="svc1lead">Scheduled daily cross-border departures with Wi-Fi onboard and dedicated luggage trailer capacity.</p>
+                        <div class="kv"><p class="mono blue">GABORONE ↔ HARARE</p><p class="mono tabular" data-translate="svc1a">Departs Mogoditshane @ 21:00 (9 PM)</p><p class="mono tabular" data-translate="svc1b">Departs Harare Roadport @ 06:00 (6 AM)</p></div>
+                        <div class="kv"><p class="mono blue" data-translate="svc1c">BULAWAYO OFFICE</p><p class="mono tabular" data-translate="svc1d">Coaches depart daily at 12:30 PM</p><p>Office 108, Swift Building</p></div>
+                        <a href="booking.html" class="btn btn-red" data-translate="bookNow">Book Now</a>
+                    </div>
+                    <div class="svc">
+                        <p class="mono blue"><span>02 / </span><span data-translate="svc2k">PARCEL & CARGO</span></p>
+                        <h3 class="display" data-translate="svc2t">DOCUMENT & PARCEL TRANSPORT</h3>
+                        <p class="svc-lead" data-translate="svc2lead">Need to send an important document, parcel or package? Our reliable service makes sure items arrive safely and on time. Visit our offices for pricing.</p>
+                        <div class="kv"><p class="mono blue" data-translate="svc2a">BOTSWANA DEPOT</p><p>Plot No. 130A, Block 2</p><p>Mogoditshane, Botswana</p></div>
+                        <div class="kv"><p class="mono blue" data-translate="svc2b">DISPATCH DESK</p><p class="mono tabular">+267 72 382 353</p><p>ask@citybuscoaches.com</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-band">
+            <div class="wrap">
+                <div><h2 class="display" data-translate="ctaTitle">READY TO TRAVEL?</h2><p data-translate="ctaText">Choose your route, pick your seat and get your ticket in minutes.</p></div>
+                <a href="booking.html" class="btn btn-light" data-translate="navBook">Book a Bus</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
 
     <script src="lang-config.js"></script>
+    <script src="app.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const lang = getCurrentLanguage();
-            applyTranslations(lang);
+        document.addEventListener('DOMContentLoaded', function () {
+            renderShell('home', { transparent: true });
+            [['i-bus','bus'],['i-wifi','wifi'],['i-cash','banknote'],['i-arrow','arrow'],['i-seat','seat'],['i-plug','plug'],['i-lug','luggage'],['i-arrow2','arrow']]
+                .forEach(function (p) { document.getElementById(p[0]).innerHTML = ICON[p[1]]; });
+
+            var corridors = [
+                { from: 'GBE', to: 'FTW', name: 'Gaborone ↔ Francistown', sub: 'corr1Sub', times: '06:00 • 10:30 • 15:00', stops: 'corr1Stops', fare: 240 },
+                { from: 'GBE', to: 'MUN', name: 'Gaborone ↔ Maun', sub: 'corr2Sub', times: '05:30 • 20:00', stops: 'corr2Stops', fare: 480 },
+                { from: 'FTW', to: 'MUN', name: 'Francistown ↔ Maun', sub: 'corr3Sub', times: '07:00 • 13:30', stops: 'corr3Stops', fare: 290 }
+            ];
+            document.getElementById('routes-table').innerHTML =
+                '<div class="rhead"><span>' + t('colCorridor') + '</span><span>' + t('colDepartures') + '</span><span>' + t('colStops') + '</span><span>' + t('colFare') + '</span><span>' + t('colBooking') + '</span></div>' +
+                corridors.map(function (c, i) {
+                    return '<div class="rrow"><div class="rname"><span class="ridx">' + pad2(i + 1) + '</span><strong>' + c.name + '</strong><br><span class="muted">' + t(c.sub) + '</span></div>' +
+                        '<div><span class="lbl">' + t('colDepartures') + '</span><span class="mono tabular">' + c.times + '</span></div>' +
+                        '<div><span class="lbl">' + t('colStops') + '</span>' + t(c.stops) + '</div>' +
+                        '<div><span class="lbl">' + t('colFare') + '</span><span class="fare">' + bwp(c.fare) + '</span></div>' +
+                        '<div><a class="btn btn-red btn-sm" href="booking.html?from=' + c.from + '&to=' + c.to + '">' + t('navBook') + '</a></div></div>';
+                }).join('');
         });
     </script>
 </body>

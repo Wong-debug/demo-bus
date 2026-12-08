@@ -2,372 +2,133 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="selectSeat">Select Your Seat - BotsQuick</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Select Your Seat - BotsQuick</title>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        /* Clean seat layout */
-        .trip-summary {
-            background: #f0f0f0;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-family: monospace;
-        }
-
-        .trip-summary p {
-            margin: 5px 0;
-            font-size: 14px;
-        }
-
-        .bus-layout-container {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-            border: 1px solid #ddd;
-        }
-
-        .bus-header {
-            text-align: center;
-            font-weight: bold;
-            margin-bottom: 20px;
-            padding: 10px;
-            background: #eee;
-            border-radius: 5px;
-        }
-
-        .driver-area {
-            text-align: center;
-            padding: 10px;
-            background: #333;
-            color: white;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            width: 80px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .seats-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            font-family: monospace;
-        }
-
-        .seat-row {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .seat-number {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: white;
-            border: 2px solid #4CAF50;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-            transition: all 0.1s ease;
-        }
-
-        .seat-number.available {
-            background: white;
-            border-color: #4CAF50;
-            color: #333;
-        }
-
-        .seat-number.available:hover {
-            background: #e8f5e8;
-        }
-
-        .seat-number.selected {
-            background: #75AADB !important;
-            border-color: #75AADB !important;
-            color: white !important;
-        }
-
-        .seat-number.occupied {
-            background: #ffebee;
-            border-color: #F44336;
-            color: #c62828;
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
-
-        .back-row {
-            margin-top: 20px;
-            border-top: 2px dashed #ccc;
-            padding-top: 20px;
-        }
-
-        .back-row-label {
-            text-align: center;
-            color: #999;
-            font-size: 12px;
-            margin-bottom: 10px;
-        }
-
-        .back-row .seat-number {
-            width: 45px;
-            height: 45px;
-        }
-
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin: 20px 0;
-            padding: 15px;
-            background: #f5f5f5;
-            border-radius: 5px;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-        }
-
-        .legend-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 3px;
-        }
-
-        .legend-box.available {
-            background: white;
-            border: 2px solid #4CAF50;
-        }
-
-        .legend-box.selected {
-            background: #75AADB;
-        }
-
-        .legend-box.occupied {
-            background: #ffebee;
-            border: 2px solid #F44336;
-        }
-
-        .selected-count {
-            background: #75AADB;
-            color: white;
-            padding: 10px;
-            border-radius: 5px;
-            text-align: center;
-            margin: 15px 0;
-            font-weight: bold;
-        }
-
-        .seat-numbers-reference {
-            font-family: monospace;
-            background: #f9f9f9;
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 15px;
-            font-size: 12px;
-            color: #666;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1 data-translate="selectSeat">Select Your Seat</h1>
-            <p data-translate="choosePreferred">Click seats to select (click again to deselect)</p>
-        </header>
-
-        <main class="main-content">
-            <div class="card">
-                <!-- Trip Summary (like your image) -->
-                <div class="trip-summary">
-                    <h3>📋 Trip Summary</h3>
-                    <p>Route: <span id="route-display">francistown → francistown</span></p>
-                    <p>Date: <span id="date-display">2026-02-18</span></p>
-                    <p>Time: <span id="time-display">10:00</span></p>
-                </div>
-
-                <!-- Bus Layout -->
-                <div class="bus-layout-container">
-                    <div class="bus-header">🚌 BUS LAYOUT</div>
-                    
-                    <!-- Driver -->
-                    <div class="driver-area">DRIVER</div>
-
-                    <!-- Seats Grid -->
-                    <div class="seats-grid" id="seats-container">
-                        <!-- Seats will be generated here -->
-                    </div>
-
-                    <!-- Legend -->
-                    <div class="legend">
-                        <div class="legend-item">
-                            <div class="legend-box available"></div>
-                            <span>Available</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-box selected"></div>
-                            <span>Selected</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-box occupied"></div>
-                            <span>Occupied</span>
-                        </div>
-                    </div>
-
-                    <!-- Seat reference (like your image bottom row) -->
-                    <div class="seat-numbers-reference">
-                        Click any seat to select • Selected seats turn blue • Click again to deselect
-                    </div>
-                </div>
-
-                <!-- Selection Summary -->
-                <div class="selected-count" id="selection-summary">
-                    Selected: 0 seats | Total: 0 BWP
-                </div>
-
-                <div class="button-group">
-                    <button onclick="proceedToPayment()" class="btn-primary" id="proceed-btn" disabled>
-                        Continue to Payment
-                    </button>
-                    <a href="booking.html" class="btn-secondary" data-translate="back">Back</a>
-                </div>
+    <div id="site-nav"></div>
+    <div class="booking-shell">
+        <div class="booking-visual" data-bg="cabin">
+            <div class="booking-visual-copy">
+                <p class="mono booking-visual-kicker" data-translate="kicker2">02 / CABIN SELECTION</p>
+                <h2 class="display" data-translate="vtitle2">Pick your seat.</h2>
+                <p class="booking-visual-note" data-translate="vnote2">Reserved seating on every coach. Window or aisle, your place is held for the whole trip.</p>
             </div>
-        </main>
+        </div>
+        <div class="booking-main">
+            <div id="stepper"></div>
+            <section class="booking">
+                <p class="tag"><span data-translate="stepWord">STEP</span> 02 / 04</p>
+                <h1 class="display" data-translate="title2">SELECT YOUR COACH SEAT</h1>
+                <div class="booking-rule"></div>
+
+                <div class="two-col">
+                    <div class="panel">
+                        <div class="panel-top"><span class="mono" data-translate="deckPlan">BUS SEAT MAP (2+3 • 65 SEATS)</span>
+                            <div class="legend">
+                                <span><i class="l"></i><i class="r"></i><span data-translate="legendAvail">Available</span></span>
+                                <span><i class="s"></i><span data-translate="legendSel">Selected</span></span>
+                                <span><i class="b"></i><span data-translate="legendBooked">Booked</span></span>
+                            </div>
+                        </div>
+
+                        <div class="bus-wrap">
+                            <div class="bus">
+                                <span class="mirror lt"></span><span class="mirror rt"></span>
+                                <div class="bus-front">
+                                    <div class="crew"><span class="door" data-translate="door">DOOR</span><span class="fseat"></span></div>
+                                    <div class="driver">
+                                        <svg class="wheel" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#6b727c" stroke-width="3"/><circle cx="16" cy="16" r="3" fill="#6b727c"/><path d="M16 16 4 13M16 16l12-3M16 16v12" stroke="#6b727c" stroke-width="3" stroke-linecap="round"/></svg>
+                                        <span class="fseat big"></span>
+                                    </div>
+                                </div>
+                                <div class="rows" id="rows"></div>
+                                <div class="bus-rear" data-translate="rear">REAR OF BUS</div>
+                            </div>
+                        </div>
+                        <p class="hint seat-hint" data-translate="pickHint">Tap a seat to select it. Tap again to deselect.</p>
+                        <p class="hint seat-hint blue hidden" id="multi-hint"></p>
+                    </div>
+
+                    <aside class="summary">
+                        <p class="mono blue" data-translate="tripSummary">TRIP SUMMARY</p>
+                        <h2 class="display" id="s-title"></h2>
+                        <dl id="s-rows"></dl>
+                        <div class="total"><strong data-translate="baseFare">BASE FARE</strong><span id="s-total" class="tabular"></span></div>
+                        <button class="btn btn-red btn-block" id="go" disabled data-translate="continuePassenger">CONTINUE TO PASSENGER DETAILS</button>
+                    </aside>
+                </div>
+            </section>
+        </div>
     </div>
+    <div id="site-footer"></div>
 
     <script src="lang-config.js"></script>
+    <script src="app.js"></script>
     <script>
-        let selectedSeats = new Set();
-        const pricePerSeat = 120;
-        
-        // Occupied seats (for demo)
-        const occupiedSeats = [3, 7, 12, 15, 18, 22, 25, 28, 31, 35, 38, 42];
+        document.addEventListener('DOMContentLoaded', function () {
+            var g = guard(2); if (!g) return;
+            var b = g.b, dep = g.dep;
+            renderShell('book');
+            renderStepper(1);
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const lang = getCurrentLanguage();
-            applyTranslations(lang);
-            
-            // Load booking details
-            const booking = JSON.parse(localStorage.getItem('bookingDetails') || '{}');
-            if (booking.from && booking.to) {
-                document.getElementById('route-display').textContent = `${booking.from} → ${booking.to}`;
-                document.getElementById('date-display').textContent = booking.date || '2026-02-18';
-                document.getElementById('time-display').textContent = booking.time || '10:00';
+            var taken = bookedSeats(dep.id, b.date);
+            // keep only valid, still-free seats from an earlier visit
+            b.seats = b.seats.filter(function (s) { return taken.indexOf(s) < 0; }).slice(0, b.pax);
+
+            // Build 13 rows: 2 seats | aisle | 3 seats  (seats numbered 1-65)
+            var rows = document.getElementById('rows');
+            var html = '';
+            for (var r = 0; r < SEAT_ROWS; r++) {
+                html += '<div class="srow">';
+                for (var k = 0; k < 5; k++) {
+                    if (k === 2) html += '<span class="rn">' + (r + 1) + '</span>';
+                    var n = r * 5 + k + 1;
+                    html += '<button type="button" class="seat ' + (k < 2 ? 'l' : 'r') + '" data-n="' + n + '">' + n + '</button>';
+                    }
+                html += '</div>';
             }
+            rows.innerHTML = html;
+            // note: aisle cell inserted before 3rd seat (index 2) -> grid columns: 2 seats, aisle, 3 seats
 
-            generateSeats();
+            function paint() {
+                rows.querySelectorAll('.seat').forEach(function (el) {
+                    var n = +el.dataset.n, isB = taken.indexOf(n) >= 0, isS = b.seats.indexOf(n) >= 0;
+                    el.classList.remove('av', 'se', 'bk');
+                    el.classList.add(isB ? 'bk' : isS ? 'se' : 'av');
+                    el.disabled = isB;
+                    el.setAttribute('aria-pressed', isS);
+                    el.setAttribute('aria-label', t('seatWord') + ' ' + n + (isB ? ' - ' + t('legendBooked') : ''));
+                });
+                var fare = dep.fare * b.seats.length;
+                document.getElementById('s-title').textContent = (cityName(b.from) + ' → ' + cityName(b.to)).toUpperCase();
+                document.getElementById('s-rows').innerHTML =
+                    row(t('rowDate'), fmtDate(b.date)) +
+                    row(t('rowDeparture'), dep.dep + ' (' + t('coachLabel') + ' ' + dep.coach + ')') +
+                    row(t('rowClass'), t('expressShort')) +
+                    row(t('rowSeats'), b.seats.length ? esc(b.seats.slice().sort(function (a, c) { return a - c; }).map(function (s) { return s + ' (' + t('seat_' + seatKind(s)) + ')'; }).join(', ')) : t('noneYet'), 'red');
+                document.getElementById('s-total').textContent = bwp(fare || dep.fare);
+                var ready = b.seats.length === b.pax;
+                document.getElementById('go').disabled = !ready;
+                var mh = document.getElementById('multi-hint');
+                mh.classList.toggle('hidden', b.pax < 2);
+                mh.textContent = t('selectN', { n: b.pax, c: b.seats.length });
+            }
+            function row(k, v, tone) { return '<div><dt>' + k + '</dt><dd class="' + (tone || '') + '">' + v + '</dd></div>'; }
+
+            rows.addEventListener('click', function (e) {
+                var el = e.target.closest('.seat'); if (!el || el.disabled) return;
+                var n = +el.dataset.n, i = b.seats.indexOf(n);
+                if (i >= 0) b.seats.splice(i, 1);
+                else { b.seats.push(n); if (b.seats.length > b.pax) b.seats = b.seats.slice(-b.pax); }
+                saveBooking(b); paint();
+            });
+            document.getElementById('go').addEventListener('click', function () {
+                if (b.seats.length === b.pax) { saveBooking(b); location.href = 'passenger.html'; }
+            });
+            paint();
         });
-
-        function generateSeats() {
-            const container = document.getElementById('seats-container');
-            container.innerHTML = '';
-
-            // Generate rows 1-10 (6 seats per row)
-            for (let row = 1; row <= 10; row++) {
-                const rowDiv = document.createElement('div');
-                rowDiv.className = 'seat-row';
-                
-                // 6 seats per row
-                for (let col = 1; col <= 6; col++) {
-                    const seatNumber = (row - 1) * 6 + col;
-                    const seat = createSeat(seatNumber);
-                    rowDiv.appendChild(seat);
-                }
-                
-                container.appendChild(rowDiv);
-            }
-
-            // Back row (5 seats)
-            const backRowDiv = document.createElement('div');
-            backRowDiv.className = 'seat-row back-row';
-            
-            // Add label for back row
-            const backLabel = document.createElement('div');
-            backLabel.className = 'back-row-label';
-            backLabel.textContent = 'BACK ROW';
-            container.appendChild(backLabel);
-            
-            // 5 seats in back row
-            for (let col = 1; col <= 5; col++) {
-                const seatNumber = 60 + col; // Seats 61-65
-                const seat = createSeat(seatNumber);
-                backRowDiv.appendChild(seat);
-            }
-            
-            container.appendChild(backRowDiv);
-        }
-
-        function createSeat(seatNumber) {
-            const seat = document.createElement('div');
-            seat.className = 'seat-number';
-            seat.textContent = seatNumber;
-            
-            if (occupiedSeats.includes(seatNumber)) {
-                seat.classList.add('occupied');
-            } else {
-                seat.classList.add('available');
-                seat.onclick = function() { toggleSeat(seatNumber, seat); };
-            }
-            
-            return seat;
-        }
-
-        function toggleSeat(seatNumber, element) {
-            // Check if seat is occupied - if yes, do nothing
-            if (occupiedSeats.includes(seatNumber)) {
-                return;
-            }
-            
-            if (selectedSeats.has(seatNumber)) {
-                // Deselect this seat
-                selectedSeats.delete(seatNumber);
-                element.classList.remove('selected');
-                element.classList.add('available');
-            } else {
-                // Select this seat
-                selectedSeats.add(seatNumber);
-                element.classList.remove('available');
-                element.classList.add('selected');
-            }
-            
-            // Update the summary
-            updateSelectionSummary();
-            
-            // Debug - show what's selected
-            console.log('Selected seats:', Array.from(selectedSeats));
-        }
-
-        function updateSelectionSummary() {
-            const count = selectedSeats.size;
-            const total = count * pricePerSeat;
-            
-            // Update summary text
-            document.getElementById('selection-summary').textContent = 
-                `Selected: ${count} seat${count !== 1 ? 's' : ''} | Total: ${total} BWP`;
-            
-            // Enable/disable proceed button
-            document.getElementById('proceed-btn').disabled = count === 0;
-            
-            // Save to localStorage
-            const booking = JSON.parse(localStorage.getItem('bookingDetails') || '{}');
-            booking.selectedSeats = Array.from(selectedSeats);
-            booking.totalPrice = total;
-            localStorage.setItem('bookingDetails', JSON.stringify(booking));
-        }
-
-        function proceedToPayment() {
-            if (selectedSeats.size > 0) {
-                window.location.href = 'payment.html';
-            }
-        }
     </script>
 </body>
 </html>

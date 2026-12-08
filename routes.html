@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Routes - BotsQuick</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="site-nav"></div>
+    <main>
+        <section class="page-head"><div class="wrap">
+            <p class="tag" data-translate="routesTag">02 / INTERCITY & CROSS-BORDER CORRIDORS</p>
+            <h1 class="display" data-translate="routesTitle">ROUTES & SCHEDULES</h1>
+            <p class="lead" data-translate="routesLead">Scheduled corridors with clear departure windows, key stops and transparent BWP fares.</p>
+        </div></section>
+        <!-- CORE ROUTES -->
+        <section class="sec surface">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><p class="tag"><span>02 / </span><span data-translate="coreTag">DAILY SCHEDULED CORRIDORS</span></p><h2 class="display" data-translate="coreTitle">CORE ROUTES & DEPARTURE WINDOWS</h2></div>
+                    <div class="sec-aside"><a href="booking.html" class="link-arrow blue"><span data-translate="viewTimetable">VIEW FULL TIMETABLE</span><svg viewBox="0 0 24 24" id="i-arrow2"></svg></a></div>
+                </div>
+                <div class="rtable reveal" id="routes-table"></div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="sec">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><p class="tag"><span>03 / </span><span data-translate="svcTag">CROSS-BORDER & FREIGHT OPERATIONS</span></p><h2 class="display" data-translate="svcTitle">OUR SERVICES</h2></div>
+                    <p class="sec-aside" data-translate="svcAside">Daily cross-border passenger coaches and dedicated parcel & document transport linking Botswana and Zimbabwe.</p>
+                </div>
+                <div class="two reveal">
+                    <div class="svc">
+                        <p class="mono blue"><span>01 / </span><span data-translate="svc1k">PASSENGER TRAVEL</span></p>
+                        <h3 class="display">GABORONE ↔ HARARE & BULAWAYO</h3>
+                        <p class="svc-lead" data-translate="svc1lead">Scheduled daily cross-border departures with Wi-Fi onboard and dedicated luggage trailer capacity.</p>
+                        <div class="kv"><p class="mono blue">GABORONE ↔ HARARE</p><p class="mono tabular" data-translate="svc1a">Departs Mogoditshane @ 21:00 (9 PM)</p><p class="mono tabular" data-translate="svc1b">Departs Harare Roadport @ 06:00 (6 AM)</p></div>
+                        <div class="kv"><p class="mono blue" data-translate="svc1c">BULAWAYO OFFICE</p><p class="mono tabular" data-translate="svc1d">Coaches depart daily at 12:30 PM</p><p>Office 108, Swift Building</p></div>
+                        <a href="booking.html" class="btn btn-red" data-translate="bookNow">Book Now</a>
+                    </div>
+                    <div class="svc">
+                        <p class="mono blue"><span>02 / </span><span data-translate="svc2k">PARCEL & CARGO</span></p>
+                        <h3 class="display" data-translate="svc2t">DOCUMENT & PARCEL TRANSPORT</h3>
+                        <p class="svc-lead" data-translate="svc2lead">Need to send an important document, parcel or package? Our reliable service makes sure items arrive safely and on time. Visit our offices for pricing.</p>
+                        <div class="kv"><p class="mono blue" data-translate="svc2a">BOTSWANA DEPOT</p><p>Plot No. 130A, Block 2</p><p>Mogoditshane, Botswana</p></div>
+                        <div class="kv"><p class="mono blue" data-translate="svc2b">DISPATCH DESK</p><p class="mono tabular">+267 72 382 353</p><p>ask@citybuscoaches.com</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-band">
+            <div class="wrap">
+                <div><h2 class="display" data-translate="ctaTitle">READY TO TRAVEL?</h2><p data-translate="ctaText">Choose your route, pick your seat and get your ticket in minutes.</p></div>
+                <a href="booking.html" class="btn btn-light" data-translate="navBook">Book a Bus</a>
+            </div>
+        </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="lang-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            renderShell('routes');
+            document.getElementById('i-arrow2').innerHTML = ICON.arrow;
+            var corridors = [
+                    { from: 'GBE', to: 'FTW', name: 'Gaborone ↔ Francistown', sub: 'corr1Sub', times: '06:00 • 10:30 • 15:00', stops: 'corr1Stops', fare: 240 },
+                    { from: 'GBE', to: 'MUN', name: 'Gaborone ↔ Maun', sub: 'corr2Sub', times: '05:30 • 20:00', stops: 'corr2Stops', fare: 480 },
+                    { from: 'FTW', to: 'MUN', name: 'Francistown ↔ Maun', sub: 'corr3Sub', times: '07:00 • 13:30', stops: 'corr3Stops', fare: 290 }
+                ];
+                document.getElementById('routes-table').innerHTML =
+                    '<div class="rhead"><span>' + t('colCorridor') + '</span><span>' + t('colDepartures') + '</span><span>' + t('colStops') + '</span><span>' + t('colFare') + '</span><span>' + t('colBooking') + '</span></div>' +
+                    corridors.map(function (c, i) {
+                        return '<div class="rrow"><div class="rname"><span class="ridx">' + pad2(i + 1) + '</span><strong>' + c.name + '</strong><br><span class="muted">' + t(c.sub) + '</span></div>' +
+                            '<div><span class="lbl">' + t('colDepartures') + '</span><span class="mono tabular">' + c.times + '</span></div>' +
+                            '<div><span class="lbl">' + t('colStops') + '</span>' + t(c.stops) + '</div>' +
+                            '<div><span class="lbl">' + t('colFare') + '</span><span class="fare">' + bwp(c.fare) + '</span></div>' +
+                            '<div><a class="btn btn-red btn-sm" href="booking.html?from=' + c.from + '&to=' + c.to + '">' + t('navBook') + '</a></div></div>';
+                    }).join('');
+    
+        });
+    </script>
+</body>
+</html>

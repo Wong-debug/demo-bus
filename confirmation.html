@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Booking Confirmed - BotsQuick</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="site-nav"></div>
+    <main class="page-pad">
+        <section class="wrap" style="max-width:820px;padding:32px 0 64px" id="content"></section>
+    </main>
+    <div id="site-footer"></div>
+
+    <script src="lang-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            renderShell('tickets');
+            var ref = new URLSearchParams(location.search).get('ref');
+            var all = getTickets();
+            var tk = ref ? all.find(function (x) { return x.ref === ref; }) : all[0];
+            var host = document.getElementById('content');
+
+            // Graceful exit: never a 404 / blank page, even if opened without a ticket
+            if (!tk) {
+                host.innerHTML = '<div class="tk-empty"><h1 class="display" style="font-size:28px">' + t('noTicketTitle') + '</h1><p>' + t('noTicketText') + '</p>' +
+                    '<div class="actions" style="justify-content:center"><a class="btn btn-red" href="booking.html">' + t('bookAnother') + '</a><a class="btn btn-outline" href="tickets.html">' + t('navTickets') + '</a></div></div>';
+                return;
+            }
+            var reserved = tk.status === 'reserved';
+            host.innerHTML =
+                '<div class="ok-head"><div class="ok-icon' + (reserved ? ' warn' : '') + '"><svg viewBox="0 0 24 24">' + ICON.check + '</svg></div>' +
+                '<h1 class="display">' + t(reserved ? 'seatReserved' : 'bookingConfirmed') + '</h1><p>' + t('yourTripReserved') + '</p></div>' +
+                ticketHTML(tk) +
+                '<div class="info-box"><h3 class="display">' + t('importantInfo') + '</h3><ul><li>' + t('arriveEarly') + '</li><li>' + t('bringId') + '</li>' + (reserved ? '<li>' + t('rankPay') + '</li>' : '') + '</ul></div>' +
+                '<div class="actions"><button class="btn btn-red" id="print">' + t('printTicket') + '</button><a class="btn btn-outline" href="booking.html">' + t('bookAnother') + '</a><a class="btn btn-outline" href="home.html">' + t('backHome') + '</a></div>' +
+                '<p class="hint" style="text-align:center">' + t('thankYou') + '</p>';
+            document.getElementById('print').addEventListener('click', function () { window.print(); });
+        });
+    </script>
+</body>
+</html>
